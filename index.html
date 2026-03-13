@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container nav-shell">
       <a href="#" class="brand-mark">EnGame</a>
@@ -84,31 +84,27 @@
         <p>Moments that define the EnGame journey and the friendships we build while creating together.</p>
       </div>
 
-      <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        </div>
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img class="d-block w-100" src="Images/download (3).jpeg" alt="Core memory one">
+      <div class="memory-carousel" data-carousel>
+        <div class="carousel-track" data-track>
+          <div class="carousel-item is-active">
+            <img src="Images/download (3).jpeg" alt="Core memory one">
           </div>
           <div class="carousel-item">
-            <img class="d-block w-100" src="Images/download (4).jpeg" alt="Core memory two">
+            <img src="Images/download (4).jpeg" alt="Core memory two">
           </div>
           <div class="carousel-item">
-            <img class="d-block w-100" src="Images/download (5).jpeg" alt="Core memory three">
+            <img src="Images/download (5).jpeg" alt="Core memory three">
           </div>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
+        <div class="carousel-controls">
+          <button class="carousel-btn" type="button" data-prev aria-label="Previous slide">←</button>
+          <div class="carousel-indicators" data-indicators>
+            <button class="indicator is-active" type="button" aria-label="Slide 1"></button>
+            <button class="indicator" type="button" aria-label="Slide 2"></button>
+            <button class="indicator" type="button" aria-label="Slide 3"></button>
+          </div>
+          <button class="carousel-btn" type="button" data-next aria-label="Next slide">→</button>
+        </div>
       </div>
     </section>
 
@@ -146,6 +142,28 @@
     <p>© 2026 ACM EnGame Club.</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+      const slides = [...carousel.querySelectorAll('.carousel-item')];
+      const indicators = [...carousel.querySelectorAll('.indicator')];
+      const prev = carousel.querySelector('[data-prev]');
+      const next = carousel.querySelector('[data-next]');
+      let current = 0;
+
+      const setActive = (index) => {
+        slides[current].classList.remove('is-active');
+        indicators[current].classList.remove('is-active');
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add('is-active');
+        indicators[current].classList.add('is-active');
+      };
+
+      prev.addEventListener('click', () => setActive(current - 1));
+      next.addEventListener('click', () => setActive(current + 1));
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => setActive(index));
+      });
+    });
+  </script>
 </body>
 </html>
