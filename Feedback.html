@@ -3,18 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>feedbacks</title>
+  <title>Feedback Received</title>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background: #0f142c; color: #eef1ff; margin: 0; }
+    main { max-width: 760px; margin: 4rem auto; padding: 1.5rem; border: 1px solid rgba(143, 156, 214, 0.24); border-radius: 16px; background: rgba(19, 24, 50, 0.78); }
+    a { color: #9facff; }
+    p { margin: 0.5rem 0; }
+  </style>
 </head>
 <body>
-  <div id="results"></div>
-  <a href="/">Back</a>
-  
+  <main>
+    <h1>Feedback Submitted</h1>
+    <div id="results"></div>
+    <p><a href="index.html">Back to home</a></p>
+  </main>
+
   <script>
-    const resultsList = document.getElementById('results')
-    new URLSearchParams(window.location.search).forEach((feedback,value,name) => {
-      resultsList.append('${name}: ${value}: ${feedback}')
-      resultsList.append(document.createElement('br'))
-    })
+    const resultsList = document.getElementById('results');
+    const params = new URLSearchParams(window.location.search);
+
+    if ([...params].length === 0) {
+      resultsList.textContent = 'No form data was submitted.';
+    } else {
+      params.forEach((value, key) => {
+        const line = document.createElement('p');
+        line.textContent = `${key}: ${value}`;
+        resultsList.appendChild(line);
+      });
+    }
   </script>
 </body>
 </html>
